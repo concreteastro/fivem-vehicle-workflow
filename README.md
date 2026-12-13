@@ -1,4 +1,4 @@
-# fivem-vehicle-pipeline
+# fivem-vehicle-workflow
 
 Add-on vehicles for FiveM / GTA V Enhanced, built the way Rockstar builds theirs: LOD split, lamp IDs, glass, gauges, extras, mod kits and generic mod parts, engine audio, the resource files and metas, limits and a symptom table, plus CodeWalker.Core tools that dump vanilla vehicles and kits to check against.
 
@@ -8,10 +8,10 @@ it reads fine as a plain guide too.
 ## Install
 
 ```bash
-git clone https://github.com/cuppacodes/fivem-vehicle-pipeline ~/.claude/skills/fivem-vehicle-pipeline
+git clone https://github.com/cuppacodes/fivem-vehicle-workflow ~/.claude/skills/fivem-vehicle-workflow
 ```
 
-The skill folder must be named `fivem-vehicle-pipeline`.
+The skill folder must be named `fivem-vehicle-workflow`.
 
 ## Companion skills
 
@@ -19,7 +19,7 @@ These skills point at each other by name; install the ones you need:
 
 - [blender](https://github.com/cuppacodes/blender-skill)
 - [fivem-prop-workflow](https://github.com/cuppacodes/fivem-prop-workflow)
-- [fivem-mlo-pipeline](https://github.com/cuppacodes/fivem-mlo-pipeline)
+- [fivem-mlo-workflow](https://github.com/cuppacodes/fivem-mlo-workflow)
 
 Rockstar's way is the default: check a vanilla asset instead of guessing. Keep game dumps out of repos (they are
 Rockstar's data).

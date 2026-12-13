@@ -1,9 +1,9 @@
 ---
-name: fivem-vehicle-pipeline
+name: fivem-vehicle-workflow
 description: Build or fix add-on vehicles for FiveM / GTA V Enhanced the way Rockstar builds theirs - vanilla vehicle conventions (Rockstar's way is the default for every asset; _hi.yft split and LODs, lamp light IDs, glass tint alpha, live-gauge render targets, extras flags, exhaust smoke vfx, custom granular engine audio format, add-on resource files and metas, mod kits) plus CodeWalker tools that dump any vanilla .yft, kit and meta to check them, a symptom table, and the vehicle-only build audits (general model method in fivem-prop-workflow). Use when building or fixing an add-on/FiveM vehicle (lights, glass, dials, extras, partitions, plates, bones, mod kits, liveries, LODs and file size, see-through and z-fight audits, engine sound) or when unsure how Rockstar does something on their cars; check vanilla instead of guessing.
 ---
 
-# FiveM vehicle pipeline
+# FiveM vehicle workflow
 
 Settle vehicle conventions against Rockstar's own cars, not forum lore. The facts below were measured from
 vanilla `.yft` dumps (Speedo, Burrito3, Granger, Impaler5, Seminole2, Riot2, Futo, Sultan, Asea, Minivan, ...).
