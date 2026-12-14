@@ -12,6 +12,10 @@ vanilla `.yft` dumps (Speedo, Burrito3, Granger, Impaler5, Seminole2, Riot2, Fut
 own cars (file split, LOD structure, shaders, bones, metas, mod kits). Before inventing a structure, dump a vanilla
 car of the same kind and copy what it does; deviate only for a measured reason, and write that reason down.
 
+**Fix what you find.** When a build or a render shows a defect (even a low-priority one you noticed while doing
+something else), fix it in the same pass instead of parking it for the user, unless they say to wait. Only a choice
+that is theirs to make (a design direction, a branch, anything outward-facing) waits for an answer.
+
 ## Model files and LODs (measured on vanilla speedo / burrito3)
 
 | File | Contents |

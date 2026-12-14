@@ -23,6 +23,9 @@ need.
   structure, like vanilla. VERYLOW is one hull on `chassis`, lamps a quad each (main skill, Model files and LODs).
 - Lamps and glass decimate whole on their own ratios; base glass stays whole for the shatter windows.
 - Wheels: HIGH ~0.4 of the `_hi` wheel; no VERYLOW (the body's wheel blocks stand in).
+- Thin black seams (roof / step seals, ~1 cm) come out of aggressive decimation (LOW) as 5 cm wedges that read as spikes
+  from a distance. When the triangle cap is tight, repaint the long thin black faces in body colour (same triangles)
+  instead of adding any; look at LOW from the roof step before shipping.
 
 ## Mod kit from code
 
