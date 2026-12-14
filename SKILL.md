@@ -318,11 +318,25 @@ fittings, cargo) go in a parts library repo pulled in as a submodule (`fivem-pro
   doors and bonnet open as well as closed.
 - **Verify the export** (on top of the general list): bone list, `VehicleGlassWindows` count, metas parse, both
   `<car>.yft` and `<car>_hi.yft` under 16 MiB.
-- **Mod kits:** one piece per slot, as GTA does; never a mod that hides other slots' stock parts (players stack them).
-  Append new parts at the end of a slot, because saved vehicles store the shop index. Stock geometry a mod replaces
+- **Mod kits:** one piece per slot, as GTA does; never a mod that hides other slots' stock parts (players stack them),
+  unless the two can't share the space (a bed vs the cab guard, a low roof rack vs the roof horns and cab lights):
+  then the mod hides them and the client clears the clashing mods when it goes on. Append new parts at the end of a slot, because saved vehicles store the shop index. Stock geometry a mod replaces
   lives on its own `misc_*` bone so `turnOffBones` can hide it. Extras can be on with any mod, so they must clear mods
   geometrically. Script-backed mods (wheel offset, ride height) stand down when the shop resource sets the same thing,
   and the car never requires edits to another resource.
+- **No baked wear on any part (user rule, always):** every stock part and mod is built clean: body paint, a second
+  paint on the secondary layer for bars, racks, brackets and decks (`matDiffuseColor` (2, 2, 2); Sollumz
+  `mat.sz_paint_layer = "SECONDARY"`), chrome, galv, rubber, wood, canvas, fresh enamel colours. Rust, grime and chips
+  come only from liveries (the paint shader's `DiffuseSampler2`, `<car>_sign_N`), so parts stay reusable on other cars
+  and the look is the player's pick. Clean a donor model's worn textures (worn paint, worn chrome, rusty atlases) at
+  build time, and name material keys after finishes (`paint`, `paint2`, `chrome`), never `rust`.
+- **A replacing mod stands alone:** a mod in a stock part's place lists that part's bone in `turnOffBones` and brings
+  its own mounts. A push bar or cow catcher comes on its own beam, which carries the plate and indicators; it never
+  stands on the hidden bumper. Check every mod in a slot that has a stock part: does it hide it?
+- **Removal options leave nothing behind:** "X Removed" plugs the holes flush in body colour, with no black grommets,
+  pads or brackets left.
+- **Roof racks sit low:** 2-4 cm off the roof on short legs, from the roof's highest point under the rack. They take
+  the roof equipment off (rule above) rather than perching high over it.
 - **Budgets** that fit under 16 MiB for a detailed van: `_hi` ≤ ~200k tris, HIGH ≤ ~95k, MEDIUM ≤ ~25k, LOW ≤ ~8k,
   VERYLOW ≤ ~2k (~60 B per GPU vertex in vehicle layouts). Judge LODs at vanilla's switch distances (15 / 40 / 70 /
   140 m).
