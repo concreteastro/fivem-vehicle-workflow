@@ -263,7 +263,8 @@ Script the build (source model → Blender rig and materials → Sollumz export 
 rebuild, and check offline before one game test. The general method and audits (build layout, see-through, z-fighting,
 floating parts, texel density, faceting, hidden-face strip, LODs, file size, shading, BVH probing) are in
 `fivem-prop-workflow`, `references/model-audits.md`. Vehicle-only audits, LOD rules, mod kits from code and body
-pressings: [references/build-audits.md](references/build-audits.md).
+pressings: [references/build-audits.md](references/build-audits.md). Parts another car could use (engines, wheels,
+fittings, cargo) go in a parts library repo pulled in as a submodule (`fivem-prop-workflow`, A custom prop).
 
 - **Vehicle viewpoints:** look from the seats, the load area and where a player stands (eye ~1.6 m, 3–4 m away), with
   doors and bonnet open as well as closed.
