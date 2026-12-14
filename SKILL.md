@@ -146,6 +146,18 @@ have the rights to (CC0 or your own).
   `AddTextEntry` both mod and slot labels client-side for add-ons.
 - A mod that replaces stock geometry puts that geometry on a `misc_*` bone and hides it with turnOffBones. Exhaust
   mods may bring their own `exhaust_N` bones for smoke.
+- **Lit mod lamps** (futo2_foglights on VMT_GRILL / `bumper_f`, youga3_lightbar): the lit face is on
+  `vehicle_lightsemissive` with vertex alpha 14-17 (= extra lights 1-4), and the mod yft carries its own
+  `extralight_N` bones (children of its root, tags 51309-51312, which Sollumz derives from the name) at the lamps,
+  rotated to aim. No meta flags. GTA decides when extra lights come on.
+- **Flashing beacons** in vanilla are sirens on the base car (`siren1..` bones + carvariations `sirenSettings`, e.g.
+  9 `orange_globes`), which takes the horn key. For a beacon mod, draw the light from the car's own script instead
+  (`DrawSpotLight` turning about the dome + `DrawLightWithRange`, toggled by a key mapping and a replicated state bag).
+- **One mod per slot**: to let parts go on together, give them separate slots (rename them with slotNames). A slot
+  holding two kinds of part can also offer "both": a copy of one part's model whose linkedModels bring the other's
+  models. A model used as a link must be listed in linkMods (model + bone), even if it is a visible mod as well.
+- Mod lenses on the glass shader need the same one-clear-texel UVs as the car's own lamp glass: box UVs land on the
+  glass texture's frit and heater lines.
 
 - Hydraulics (Benny's lowriders peyote3, manana2, glendale2, eudora): vehicles.meta `FLAG_HAS_LOWRIDER_HYDRAULICS`
   plus four kit statMods `VMT_WHEELS_REAR_OR_HYDRAULICS` (modifier 25/50/75/100, weight 0, empty identifier). Mod type
@@ -246,6 +258,9 @@ The gen8 → gen9 route is Sollumz XML → binary → Alchemist, or Sollumz 2.8+
 | In game | Usual cause |
 |---|---|
 | Lamp never lights, or lights with the wrong function | Lamp faces not on `vehicle_lightsemissive`, or the wrong vertex-colour alpha ID (table above). |
+| Mod lamps (spot / fog lamps on a bar) never light | Not on `vehicle_lightsemissive` with alpha 14-17, or the mod yft has no `extralight_N` bone (Mod kit parts). |
+| Mod glass looks patchy or frosted | Box UVs on the glass shader: put the lens faces on the clear texel. |
+| Lamp texture missing after joining parts in Blender | `object.join` keeps only the active object's UV maps: give every part the same UV map names first. |
 | Surface white, untextured or black | Texture named in the yft but missing from the `txdName` ytd (`kitdump file` on the gen8 copy lists the names). Or the name came from the Blender image name, not `image.filepath`. |
 | Panels see-through from some angles | Single-sided faces seen from behind: the game culls back faces and Blender previews don't. Run the see-through audit. |
 | Flickering stripes (z-fighting) | Two parts' faces coplanar within ~0.05 mm. |
