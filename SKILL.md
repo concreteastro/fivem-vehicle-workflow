@@ -150,9 +150,14 @@ have the rights to (CC0 or your own).
   `vehicle_lightsemissive` with vertex alpha 14-17 (= extra lights 1-4), and the mod yft carries its own
   `extralight_N` bones (children of its root, tags 51309-51312, which Sollumz derives from the name) at the lamps,
   rotated to aim. No meta flags. GTA decides when extra lights come on.
-- **Flashing beacons** in vanilla are sirens on the base car (`siren1..` bones + carvariations `sirenSettings`, e.g.
-  9 `orange_globes`), which takes the horn key. For a beacon mod, draw the light from the car's own script instead
-  (`DrawSpotLight` turning about the dome + `DrawLightWithRange`, toggled by a key mapping and a replicated state bag).
+- **Flashing beacons** are never on a mod part in vanilla (no mod yft carries siren bones). They are sirens on the
+  base car: bones `siren1..` (tags 24999+, the spinning part: reflector / bulb) and `siren_glass1..` (63112+, the
+  dome), identity rotation, flags RotX/Y/Z, under chassis (towtruck, airtug) or, for an optional lightbar, under an
+  `extra_N` bone (police cars) so the shop's extra switch takes them away. carvariations `sirenSettings` 9 =
+  `orange_globes` (amber rotators, towtruck / airtug). No emergency flag; CarAudioSettings `<SirenSounds />` empty
+  gives lights with no siren sound (towtruck). The horn key switches them. Airtug lamps: `vehicle_lightsemissive`,
+  alpha 0. Vanilla police "light" mods are VMT_CHASSIS4 visuals with extralights; VMT_LIGHTBAR is unused in vanilla.
+  Don't draw beacons from a script: users expect vehicle resources with no gameplay code.
 - **One mod per slot**: to let parts go on together, give them separate slots (rename them with slotNames). A slot
   holding two kinds of part can also offer "both": a copy of one part's model whose linkedModels bring the other's
   models. A model used as a link must be listed in linkMods (model + bone), even if it is a visible mod as well.
