@@ -80,6 +80,12 @@ car of the same kind and copy what it does; deviate only for a measured reason, 
 
 - `.Engine` → `VehicleEngineAudioSettings`. This holds the turbo whine, ignition and gear whine. The Hauler's diesel
   turbo whine is `hash_11CD1928`.
+  - **Turbo upgrade (mod 18) swaps in the `Upgraded*` fields.** Left as `null_sound` / 0, fitting the turbo silences
+    it. Vanilla (254 engines tallied): `TurboWhine` null on nearly all, `UpgradedTurboVolumeBoost` 700,
+    `DumpValveProb` 100, `UpgradedDumpValve` `hash_C0108E98` (most) or `hash_6E002307` (the tuner flutter: futo,
+    blista2, sultan, issi2, elegy2). `UpgradedTurboWhine`: `hash_F4BC47C5` sedans and compacts, `hash_E159A100`
+    classics and muscle, `hash_D7E28E12` muscle and sports. Buses, emergency vehicles, trucks and the Rumpo/van
+    templates leave them all null, so check this when you copy a van's settings.
 - `.GranularEngine` → `GranularEngineAudioSettings`, whose `EngineAccel` points to a dat54 `GranularSound`.
   - That sound has six channels: engine/exhaust × accel/decel/idle.
   - Each channel is `ContainerName` = `dlc_x/name` (the `.awc`) plus a stream name.
@@ -249,6 +255,8 @@ The gen8 → gen9 route is Sollumz XML → binary → Alchemist, or Sollumz 2.8+
 | Window never shatters | Export log warned and skipped it: no physics on the bone, no Car Glass collision, Shattermap mode No, or no `VEHICLE VEHGLASS` geometry on that bone at HIGH. |
 | Dash black, or a compressed-texture warning | `script_rt_*` shipped compressed, or the dial geometry is not on the `dials` bone and `vehicle_dash_emissive`. |
 | Engine silent | Missing `<ContainerPaths>` in the dat54, or the `.awc` path or `data_file` lines are wrong. |
+| No turbo sound once the Turbo upgrade is fitted | The engine's `UpgradedTurboWhine` / `UpgradedDumpValve` are `null_sound` (van templates). Fill them in (engine sound section). |
+| Car looks small next to GTA traffic at real size | Vanilla compacts are real size by wheelbase (Futo 2.389 m vs AE86 2.400, Dilettante 2.675 vs Prius 2.700, Panto 1.800 vs ForTwo 1.812), but a small real-size van still read small in game. A uniform +5% export scale fixed it; keep plates at 12 x 6 in. |
 | Car pops or goes blocky too early | LOD switch distances in vehicles.meta `lodDistances`, or a level with no mesh (a model with no mesh at a LOD level is not drawn at that range). |
 | Crash on spawn (Enhanced only) | > 127 geometries in one model, too many materials, or the wrong generation in the stream folder. |
 
