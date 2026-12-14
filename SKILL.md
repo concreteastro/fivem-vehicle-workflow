@@ -229,7 +229,12 @@ Models and textures go in `stream/` (gen8) and, for GTA V Enhanced, gen9 copies 
   `<kits>`. The two must match exactly, and the numeric kit `<id>` must be unique across every resource on the
   server. A clash or a mismatch makes the mods missing in the shop.
 - **Text labels:** `gameName`, `vehicleMakeName`, mod and slot labels and livery names are labels. Register them
-  client-side with `AddTextEntry`; unregistered ones show as `NULL` or the raw label.
+  client-side with `AddTextEntry`; unregistered ones show as `NULL` or the raw label. Keep them in a names-only
+  `vehicle_names.lua`, as add-on packs do: a vehicle resource carries no gameplay scripts (every part, light and
+  extra works from the vehicle's files; what needs code is done the vanilla way or dropped).
+- **Livery template:** ship the livery UV layout with the resource (e.g. `livery/<car>_livery_template.png` + a README
+  of the bands and orientation; the game ignores the folder). Generate it in the build from the exported model's UV1
+  of the outward paint faces, so it always matches the shipped mesh.
 - **Copy a vanilla car of the same class** for vehicles.meta, handling.meta and carvariations, then change only what
   you mean to (`kitdump meta <model>` finds the files). Keep vanilla `lodDistances` unless measured otherwise.
 - **Bones:** Sollumz 2.9 computes each bone's tag from its name (a hash; the root is 0) unless the bone has **Use
