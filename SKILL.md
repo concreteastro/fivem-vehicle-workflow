@@ -14,7 +14,8 @@ car of the same kind and copy what it does; deviate only for a measured reason, 
 
 **Fix what you find.** When a build or a render shows a defect (even a low-priority one you noticed while doing
 something else), fix it in the same pass instead of parking it for the user, unless they say to wait. Only a choice
-that is theirs to make (a design direction, a branch, anything outward-facing) waits for an answer.
+that is theirs to make (a design direction, a branch, anything outward-facing) waits for an answer. Before you hand
+back, run the `stop-check` skill (if installed): it is this rule applied at the exit.
 
 ## Model files and LODs (measured on vanilla speedo / burrito3)
 
