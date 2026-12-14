@@ -274,6 +274,16 @@ floating parts, texel density, faceting, hidden-face strip, LODs, file size, sha
 pressings: [references/build-audits.md](references/build-audits.md). Parts another car could use (engines, wheels,
 fittings, cargo) go in a parts library repo pulled in as a submodule (`fivem-prop-workflow`, A custom prop).
 
+- **Repo README with previews (every vehicle repo, always):** the README sells the car before it explains the build.
+  Top to bottom: a hero render (front three-quarter, whole car in frame), a grid of rear, side, engine bay (bonnet
+  open) and cab interior; the mod looks (one fully modded build, front and rear, plus labelled sheets of a slot's
+  variants and of the liveries, made with the parts library's `tools/contact_sheet.py`); what you get (LOD tris, lamps,
+  gauges, kit size); a slot → options table generated from the build's mod list; install from the latest release;
+  build from source; credits; licence. Render the images with a script in the repo, never by hand (`tools/shots.py`
+  in cuppacodes/skiver-runt: named cameras plus preview env per shot, 1280x720 JPEG q85 into `docs/img`, 60-250 KB
+  each). Re-run it and commit `docs/img` whenever the look changes and before every release; make the release step
+  refuse when the images are older than the build. In previews paint render-target gauges dark (the game draws them),
+  look from the side whose wheels are modelled, and keep anything personal or unreleased out of shot.
 - **Vehicle viewpoints:** look from the seats, the load area and where a player stands (eye ~1.6 m, 3–4 m away), with
   doors and bonnet open as well as closed.
 - **Verify the export** (on top of the general list): bone list, `VehicleGlassWindows` count, metas parse, both
