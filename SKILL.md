@@ -17,6 +17,8 @@ something else), fix it in the same pass instead of parking it for the user, unl
 that is theirs to make (a design direction, a branch, anything outward-facing) waits for an answer. Before you hand
 back, run the `stop-check` skill (if installed): it is this rule applied at the exit.
 
+**Texture cap (user rule, every asset): no texture you ship is larger than 1024x1024.** Get sharpness from a densely packed atlas (pack by part shape, share mirrored halves, leave no empty space), never from a bigger file.
+
 ## Model files and LODs (measured on vanilla speedo / burrito3)
 
 | File | Contents |
